@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fuel Tracker</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4CAF50">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1 class="title">Fuel Tracker</h1>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="page active">
+        <div class="card">
+            <h2>GPS & Speed</h2>
+            <p id="gps">Waiting for GPS...</p>
+            <p id="speed">Speed: 0 mph</p>
+        </div>
+
+        <div class="card">
+            <h2>Live MPG</h2>
+            <p id="liveMPG">Waiting for data...</p>
+        </div>
+
+        <div class="card">
+            <h2>Trip Summary</h2>
+            <p id="trip">Trip not started</p>
+            <button class="btn start" onclick="startTrip()">Start Trip</button>
+            <button class="btn stop" onclick="stopTrip()">Stop Trip</button>
+        </div>
+
+        <div class="card">
+            <h2>MPG Chart</h2>
+            <canvas id="mpgChart" width="300" height="150"></canvas>
+        </div>
+    </div>
+
+    <!-- Vehicle Profiles -->
+    <div id="vehicles" class="page">
+        <div class="card">
+            <h2>Vehicle Profiles</h2>
+            <input id="vehicleName" placeholder="Vehicle Name">
+            <input id="vehicleMPG" placeholder="Estimated MPG">
+            <button class="btn start" onclick="addVehicle()">Add Vehicle</button>
+        </div>
+
+        <div class="card">
+            <h2>Saved Vehicles</h2>
+            <div id="vehicleList"></div>
+        </div>
+    </div>
+
+    <!-- Fuel Cost Calculator -->
+    <div id="calculator" class="page">
+        <div class="card">
+            <h2>Fuel Cost Calculator</h2>
+            <input id="calcMiles" placeholder="Miles">
+            <input id="calcMPG" placeholder="MPG">
+            <input id="calcPrice" placeholder="Price per gallon">
+            <button class="btn start" onclick="calculateCost()">Calculate</button>
+            <p id="calcResult"></p>
+        </div>
+    </div>
+
+    <!-- Trip History -->
+    <div id="history" class="page">
+        <div class="card">
+            <h2>Trip History</h2>
+            <div id="tripHistory"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Bottom Navigation -->
+<div class="nav">
+    <button onclick="showPage('dashboard')">Dashboard</button>
+    <button onclick="showPage('vehicles')">Vehicles</button>
+    <button onclick="showPage('calculator')">Calculator</button>
+    <button onclick="showPage('history')">History</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+}
+</script>
+
+</body>
+</html>
